@@ -56,7 +56,7 @@ std::wstring g_phrasesFile = L"phrases.txt";
 bool g_useRegistry = false;
 
 // Конфигурационные параметры
-std::wstring g_targetProcess = L"telegram.exe";
+std::wstring g_targetProcess = L"dummyapp.exe";
 bool g_checkWindow = true;
 DWORD g_hotkey = VK_F1;
 bool g_enterBefore = false;
@@ -464,7 +464,7 @@ bool IsTargetWindow(HWND hwnd, const std::wstring& target, bool check) {
         }
     }
 
-    if (!result && GetFileName(target) == L"telegram.exe") {
+    if (!result && GetFileName(target) == L"dummyapp.exe") {
         wchar_t className[256];
         if (GetClassNameW(hwnd, className, 256) > 0) {
             std::wstring cls(className);
@@ -1191,7 +1191,7 @@ void ConsoleThreadFunc() {
         }
         else if (cmd == L"w" || cmd == L"window") {
             if (arg.empty()) {
-                feedback = L"Ошибка! Укажите имя процесса, например: w telegram.exe";
+                feedback = L"Ошибка! Укажите имя процесса, например: w dummyapp.exe";
             } else {
                 {
                     std::lock_guard<std::mutex> lock(g_mutex);
@@ -1457,7 +1457,7 @@ void ConsoleThreadFunc() {
             bool wasUsingRegistry = false;
             {
                 std::lock_guard<std::mutex> lock(g_mutex);
-                g_targetProcess = L"telegram.exe";
+                g_targetProcess = L"dummyapp.exe";
                 g_checkWindow = true;
                 g_hotkey = VK_F1;
                 g_enterBefore = false;
